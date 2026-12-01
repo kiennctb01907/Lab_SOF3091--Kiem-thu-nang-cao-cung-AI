@@ -1,0 +1,363 @@
+﻿<html>
+<head><meta charset="utf-8"/>
+<title>Test Report</title>
+<style type="text/css">
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+body {
+  padding: 2rem 1rem;
+  font-size: 0.85rem;
+}
+#html-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: #777;
+  margin-top: 0.5rem;
+}
+
+#summary {
+  color: #333;
+  margin: 2rem 0;
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 2rem;
+  background: #eee;
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 2rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: #4f8a10;
+  border-left: 0.4rem solid #4f8a10;
+  padding-left: 0.5rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: #d8000c;
+  border-left: 0.4rem solid #d8000c;
+  padding-left: 0.5rem;
+}
+.summary-pending {
+  color: #9f6000;
+  border-left: 0.4rem solid #9f6000;
+  padding-left: 0.5rem;
+}
+.summary-empty {
+  color: #999;
+  border-left: 0.4rem solid #999;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: #dff2bf;
+  color: #4f8a10;
+}
+.test-result.failed {
+  background-color: #ffbaba;
+  color: #d8000c;
+}
+.test-result.pending {
+  background-color: #ffdf61;
+  color: #9f6000;
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-method-name {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.75rem;
+}
+
+.test-class-container {
+  margin-bottom: 2rem;
+}
+.test-class-info {
+  padding: 1rem;
+  background-color: #eee;
+  color: #777;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.test-class-info .class-name {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+</style>
+</head>
+<body>
+<div id="html-content">
+    <header>
+        <h1 id="title">Test Report</h1>
+    </header>
+    <div id="metadata-container">
+        <div id="timestamp">Started: 2026-12-01T21:30:24.3299461+07:00</div>
+        <div id="summary">
+            <div id="suite-summary">
+                <div class="summary-total">Test Classes (4)</div>
+            </div>
+            <div id="test-summary">
+                <div class="summary-total">Test Cases (20)</div>
+                <div class="summary-passed">20 passed</div>
+                <div class="summary-failed summary-empty">0 failed</div>
+                <div class="summary-pending summary-empty">0 pending</div>
+            </div>
+        </div>
+    </div>
+  <div class="test-class-container">
+    <div class="test-class-info">
+        <div class="class-name">FirstTests.Tests.CheckoutTests</div>
+    </div>
+    <div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">BaOTrong_BaoLoiFirstNameTruoc</div>
+              <div class="test-title">BaOTrong_BaoLoiFirstNameTruoc</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:07.0376350</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">MaBuuChinh_BoTrong_BaoLoiBatBuoc</div>
+              <div class="test-title">MaBuuChinh_BoTrong_BaoLoiBatBuoc</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:05.3808340</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">MaBuuChinh_DongLoiRoiNhapLai_SangBuocHai</div>
+              <div class="test-title">MaBuuChinh_DongLoiRoiNhapLai_SangBuocHai</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:05.2779230</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">MaBuuChinh_MotKyTu_SangBuocHai</div>
+              <div class="test-title">MaBuuChinh_MotKyTu_SangBuocHai</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:01.9694790</div>
+            </div>
+        </div>
+    </div>
+  </div>
+  <div class="test-class-container">
+    <div class="test-class-info">
+        <div class="class-name">FirstTests.Tests.GioHangTests</div>
+    </div>
+    <div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">CancelOTrangOverview_VeTrangSanPham_GioVanCon</div>
+              <div class="test-title">CancelOTrangOverview_VeTrangSanPham_GioVanCon</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:05.0673570</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">Checkout_BoTrongLastName_BaoLoi</div>
+              <div class="test-title">Checkout_BoTrongLastName_BaoLoi</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:06.1534310</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">ContinueShopping_QuayVeTrangSanPham_GioGiuNguyen</div>
+              <div class="test-title">ContinueShopping_QuayVeTrangSanPham_GioGiuNguyen</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:02.6898120</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">ThemMotSanPham_HuyHieuLa1_NutDoiThanhRemove</div>
+              <div class="test-title">ThemMotSanPham_HuyHieuLa1_NutDoiThanhRemove</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:01.7429510</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">ThemRoiBoNgayTrenTrangSanPham_HuyHieuMat</div>
+              <div class="test-title">ThemRoiBoNgayTrenTrangSanPham_HuyHieuMat</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:05.0123559</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">TongTien_BaSanPham_DungBangGiaCong</div>
+              <div class="test-title">TongTien_BaSanPham_DungBangGiaCong</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:02.6947950</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">TongTien_MotSanPhamReNhat_DungBangGiaCong</div>
+              <div class="test-title">TongTien_MotSanPhamReNhat_DungBangGiaCong</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:03.0562999</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">TongTien_SauSanPham_DungBangGiaCong</div>
+              <div class="test-title">TongTien_SauSanPham_DungBangGiaCong</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:03.9053940</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">TronLuong_MotSanPham_DatHangThanhCong</div>
+              <div class="test-title">TronLuong_MotSanPham_DatHangThanhCong</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:06.1386120</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">XemGio_HaiSanPham_DungTenGiaVaSoLuong</div>
+              <div class="test-title">XemGio_HaiSanPham_DungTenGiaVaSoLuong</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:02.3588530</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">XoaMotSanPhamTrongGio_ConLaiSanPhamKia</div>
+              <div class="test-title">XoaMotSanPhamTrongGio_ConLaiSanPhamKia</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:02.3597360</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">XoaSanPhamCuoiCung_GioTrong_HuyHieuMat</div>
+              <div class="test-title">XoaSanPhamCuoiCung_GioTrong_HuyHieuMat</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:05.3239940</div>
+            </div>
+        </div>
+    </div>
+  </div>
+  <div class="test-class-container">
+    <div class="test-class-info">
+        <div class="class-name">FirstTests.Tests.LoginTests</div>
+    </div>
+    <div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">Inventory_ShouldListSixProductsWithValidNameAndPrice</div>
+              <div class="test-title">Inventory_ShouldListSixProductsWithValidNameAndPrice</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:03.8032100</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">Login_LockedOutUser_ShouldShowErrorMessage</div>
+              <div class="test-title">Login_LockedOutUser_ShouldShowErrorMessage</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:01.7107560</div>
+            </div>
+        </div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">Login_StandardUser_ShouldGoToInventoryPage</div>
+              <div class="test-title">Login_StandardUser_ShouldGoToInventoryPage</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:01.9607530</div>
+            </div>
+        </div>
+    </div>
+  </div>
+  <div class="test-class-container">
+    <div class="test-class-info">
+        <div class="class-name">FirstTests.Tests.SortDropdownTests</div>
+    </div>
+    <div>
+        <div class="test-result Passed">
+            <div class="test-info">
+              <div class="test-method-name">SortPriceLowToHigh_PricesShouldBeAscending</div>
+              <div class="test-title">SortPriceLowToHigh_PricesShouldBeAscending</div>
+              <div class="test-status">Passed</div>
+              <div class="test-duration">00:00:04.0297890</div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+</body>
