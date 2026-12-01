@@ -22,7 +22,7 @@ public class DynamicLoadingTests : BaseTest
 
         string loiChao = trang.LayLoiChaoNgayKhongCho();
 
-        Assert.That(loiChao, Is.EqualTo("Hello World!"));
+        Assert.That(loiChao, Is.EqualTo(DuLieu.TheInternet.LoiChao));
     }
 
     /// <summary>Bước 2: thêm Explicit Wait (nằm trong Page Object) -> pass.</summary>
@@ -34,6 +34,6 @@ public class DynamicLoadingTests : BaseTest
         string loiChao = trang.LayLoiChaoSauKhiChoHienRa();
         Console.WriteLine($"Nội dung #finish: {loiChao}");
 
-        Assert.That(loiChao, Is.EqualTo("Hello World!"));
+        Assert.That(loiChao, Is.EqualTo(DuLieu.TheInternet.LoiChao));
     }
 }

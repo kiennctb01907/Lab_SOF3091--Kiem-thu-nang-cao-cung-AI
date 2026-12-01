@@ -49,9 +49,6 @@ public class InventoryPage : BasePage
         .Select(gia => decimal.Parse(gia.TrimStart('$'), CultureInfo.InvariantCulture))
         .ToList();
 
-    /// <summary>Người dùng đọc giá (đúng chữ trên màn hình) của sản phẩm đầu tiên.</summary>
-    public string LayGiaSanPhamDauTien() => LayDanhSachGiaHienThi().First();
-
     /// <summary>Địa chỉ trang người dùng đang đứng.</summary>
     public string LayUrl() => driver.Url;
 

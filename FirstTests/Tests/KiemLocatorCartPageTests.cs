@@ -16,9 +16,9 @@ public class KiemLocatorCartPageTests : BaseTest
     [Test]
     public void LocatorCuaAI_DeuCoTrenTrangGioHang()
     {
-        new LoginPage(driver).DangNhap("standard_user", "secret_sauce")
-            .ThemVaoGio("Sauce Labs Backpack")
-            .ThemVaoGio("Sauce Labs Bike Light");
+        new LoginPage(driver).DangNhap(DuLieu.TaiKhoanChuan)
+            .ThemVaoGio(DuLieu.SanPham.BaLo.Ten)
+            .ThemVaoGio(DuLieu.SanPham.DenXe.Ten);
         new CartPage(driver).MoGioHang();
 
         var locatorCuaAI = new (string Ten, By Locator, int SoMongDoi)[]

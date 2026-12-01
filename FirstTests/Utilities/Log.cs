@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace FirstTests.Utilities;
 
 /// <summary>
@@ -12,6 +14,9 @@ public static class Log
     private static readonly object khoaGhi = new();
     private static readonly string duongDanFile = TaoDuongDanFile();
     private static bool daGhiDauLanChay;
+
+    // Các dòng chưa ghi được vào file (file đang bị chương trình khác giữ), để dành ghi kèm dòng sau
+    private static readonly StringBuilder dongChuaGhi = new();
 
     public static string DuongDanFile => duongDanFile;
 
@@ -39,25 +44,20 @@ public static class Log
 
     /// <summary>
     /// Ghi 1 dòng vào file. Chương trình khác (vd Visual Studio đang mở file log) có thể giữ file trong chốc lát,
-    /// nên thử lại vài lần; vẫn không được thì bỏ qua dòng đó trong file. Ghi log hỏng không được làm test rớt.
+    /// khi đó dòng này nằm lại trong dongChuaGhi và được ghi cùng dòng kế tiếp, không bắt luồng test đứng chờ.
+    /// Ghi log hỏng không được làm test rớt.
     /// </summary>
     private static void GhiFile(string dong)
     {
-        for (int lan = 1; lan <= 5; lan++)
+        dongChuaGhi.AppendLine(dong);
+        try
         {
-            try
-            {
-                File.AppendAllText(duongDanFile, dong + Environment.NewLine);
-                return;
-            }
-            catch (IOException) when (lan < 5)
-            {
-                Thread.Sleep(50);
-            }
-            catch (IOException ex)
-            {
-                TestContext.Progress.WriteLine($"[Log] Không ghi được file nhật ký: {ex.Message}");
-            }
+            File.AppendAllText(duongDanFile, dongChuaGhi.ToString());
+            dongChuaGhi.Clear();
+        }
+        catch (IOException ex)
+        {
+            TestContext.Progress.WriteLine($"[Log] Chưa ghi được file nhật ký, sẽ ghi ở dòng sau: {ex.Message}");
         }
     }
 

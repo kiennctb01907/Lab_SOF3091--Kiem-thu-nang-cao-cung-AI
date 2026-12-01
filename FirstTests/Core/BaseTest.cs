@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using FirstTests.Config;
+using FirstTests.Data;
 using FirstTests.Utilities;
 using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
@@ -17,6 +18,10 @@ public abstract class BaseTest
 {
     protected IWebDriver driver = null!;
     protected TestConfig cfg = null!;
+
+    /// <summary>Dữ liệu test đọc từ Data/testdata.json, chỉ đọc nên dùng chung được khi chạy song song.</summary>
+    protected static TestData DuLieu => TestData.Get();
+
     private readonly Stopwatch dongHo = new();
 
     [SetUp]

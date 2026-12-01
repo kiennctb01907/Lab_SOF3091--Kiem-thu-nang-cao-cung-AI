@@ -1,5 +1,5 @@
 using FirstTests.Core;
-using OpenQA.Selenium;
+using FirstTests.Pages;
 
 namespace FirstTests.Tests;
 
@@ -12,18 +12,17 @@ public class SecondSeleniumTest : BaseTest
     [Test]
     public void OpenExampleDomain_TitleAndContentShouldMatch()
     {
-        driver.Navigate().GoToUrl(cfg.ExampleUrl);
+        ExamplePage trang = new ExamplePage(driver).Mo();
 
-        string title = driver.Title;
-        // Lưu ý: example.com hiện không còn thẻ <h1>, nội dung nằm trong thẻ <p> đầu tiên.
-        string firstParagraph = driver.FindElement(By.TagName("p")).Text;
+        string title = trang.LayTieuDe();
+        string firstParagraph = trang.LayDoanVanDauTien();
         Console.WriteLine($"Tiêu đề trang: {title}");
         Console.WriteLine($"Đoạn văn đầu tiên: {firstParagraph}");
 
         Assert.Multiple(() =>
         {
-            Assert.That(title, Is.EqualTo("Example Domain"), "Tiêu đề trang phải đúng là 'Example Domain'");
-            Assert.That(firstParagraph, Does.Contain("documentation examples"),
+            Assert.That(title, Is.EqualTo(DuLieu.TrangGioiThieu.TieuDeExample));
+            Assert.That(firstParagraph, Does.Contain(DuLieu.TrangGioiThieu.DoanDauExample),
                 "Đoạn văn đầu tiên phải giới thiệu domain dùng cho ví dụ trong tài liệu");
         });
     }

@@ -13,11 +13,11 @@ public class FailureScreenshotTests : BaseTest
     [Test, Explicit("Phần D: cố ý rớt để sinh ảnh chụp khi Failed")]
     public void InventoryFirstPrice_DeliberatelyWrongExpectation_Fails()
     {
-        InventoryPage trangSanPham = new LoginPage(driver).DangNhap("standard_user", "secret_sauce");
+        InventoryPage trangSanPham = new LoginPage(driver).DangNhap(DuLieu.TaiKhoanChuan);
 
-        string giaDauTien = trangSanPham.LayGiaSanPhamDauTien();
+        decimal giaDauTien = trangSanPham.LayDanhSachGia().First();
 
-        // Cố ý sai: giá đầu tiên của trang mặc định là $29.99, không phải $7.99
-        Assert.That(giaDauTien, Is.EqualTo("$7.99"), "Cố ý sai để test rớt và sinh ảnh chụp màn hình");
+        // Cố ý sai: sản phẩm đầu tiên của trang mặc định là Backpack, không phải Onesie
+        Assert.That(giaDauTien, Is.EqualTo(DuLieu.SanPham.AoTreEm.Gia), "Cố ý sai để test rớt và sinh ảnh chụp màn hình");
     }
 }
