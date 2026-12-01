@@ -1,3 +1,5 @@
+[![tests](https://github.com/kiennctb01907/Lab_SOF3091--Kiem-thu-nang-cao-cung-AI/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/kiennctb01907/Lab_SOF3091--Kiem-thu-nang-cao-cung-AI/actions/workflows/tests.yml)
+
 **Bộ ca tổng kết:** 20 ca cho saucedemo, gắn Category `TongKet`.
 
 # Lab 7 — Khai thác AI chuyên sâu trong quy trình kiểm thử
