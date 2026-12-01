@@ -1,3 +1,5 @@
+[![tests](https://github.com/kiennctb01907/Lab_SOF3091--Kiem-thu-nang-cao-cung-AI/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/kiennctb01907/Lab_SOF3091--Kiem-thu-nang-cao-cung-AI/actions/workflows/tests.yml)
+
 # Lab 7 — Khai thác AI chuyên sâu trong quy trình kiểm thử
 
 Tính năng chọn: **thêm sản phẩm vào giỏ hàng và thanh toán** trên saucedemo. Lần này nhóm hỏi một "AI độc lập", tức một phiên chat mới, không đọc được file, không chạy được lệnh, chỉ thấy đúng nội dung prompt. Như vậy AI không biết trước gì về project. Mọi prompt và câu trả lời được lưu nguyên văn trong `docs/lab7_ai/`, rồi mở bằng Visual Studio để chụp. Test chạy bằng Test Explorer, còn `dotnet build` và `dotnet test` gõ trong Terminal của VS. Ảnh nằm trong `screenshots/`, tên bắt đầu bằng `lab7_`.

@@ -1,0 +1,46 @@
+name: tests
+
+# Chạy khi push lên bất kỳ nhánh nào và khi có Pull Request vào main
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build Lab1_KiemThuAI.sln --configuration Release
+
+      # Bỏ nhóm TheInternet vì trang the-internet.herokuapp.com hay phản hồi chậm, làm CI đỏ dù code đúng.
+      # Máy ảo ít nhân hơn máy cá nhân nên chỉ chạy 2 luồng.
+      - name: Chạy test
+        run: >
+          dotnet test Lab1_KiemThuAI.sln --no-build --configuration Release
+          --filter "TestCategory!=TheInternet"
+          --logger "trx;LogFileName=ketqua.trx" --logger "console;verbosity=normal"
+          --results-directory ./ketqua
+          -- NUnit.NumberOfTestWorkers=2
+
+      - name: Lưu báo cáo, nhật ký và ảnh lỗi
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ketqua-test
+          path: |
+            ketqua/
+            FirstTests/bin/Release/net10.0/Logs/
+            FirstTests/bin/Release/net10.0/FailureScreenshots/
