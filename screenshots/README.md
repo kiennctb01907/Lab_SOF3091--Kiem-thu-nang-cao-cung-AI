@@ -94,3 +94,48 @@
 | `lab7_D7_test_explorer_xanh_sau_khi_sua.png` | Test Explorer sau khi sửa: 12/12 Passed | D |
 | `lab7_E1_ai_tc15_ky_vong_sai.png` | TC15 trong câu trả lời của AI: kỳ vọng "phải chặn giỏ trống" | E |
 | `lab7_E2_ai_cartpage_cho_stale.png` | Ghi chú của AI: "XoaSanPham chờ dòng bị gỡ khỏi DOM (stale)" | E |
+
+## Lab 8
+
+| File | Nội dung | Phần |
+|---|---|---|
+| `lab8_A1_testdata_json.png` | `Data/testdata.json` và cấu trúc thư mục | A |
+| `lab8_A2_test_doc_tu_file.png` | `GioHangTests.cs` đọc tài khoản, sản phẩm từ dữ liệu, không viết thẳng | A |
+| `lab8_A3_chay_song_song.png` | `ParallelSettings.cs` bật chạy song song theo fixture | A |
+| `lab8_A4_khong_con_thread_sleep.png` | Find in Files `Thread.Sleep` hoặc `Task.Delay`: 0 kết quả | A |
+| `lab8_B1_chay_lan_1.png` | Bộ 20 ca, lần 1: 20/20 xanh, 47,1s | B |
+| `lab8_B1_chay_lan_2.png` | Bộ 20 ca, lần 2: 20/20 xanh, 46,8s | B |
+| `lab8_B1_chay_lan_3.png` | Bộ 20 ca, lần 3: 20/20 xanh, 50,9s | B |
+| `lab8_B2_tao_bao_cao.png` | Tạo file trx và đổi sang HTML trong Terminal của VS | B |
+| `lab8_B3_bao_cao_html.png` | **Báo cáo test** HTML: 20 passed, 0 failed | B |
+| `lab8_B4_nhat_ky.png` | Nhật ký, 4 luồng chạy cùng lúc | B |
+| `lab8_B5_ca_chap_chon.png` | Ca Cancel rớt vì StaleElement khi làm theo README trên thư mục trống (trước khi sửa) | B |
+| `lab8_B6_code_sua.png` | `ChoHienRa()`: chờ nhãn Total của trang Overview | B |
+| `lab8_B7_toan_bo_41_ca.png` | Sau khi sửa, toàn bộ 41 ca, lần thứ 3 liên tiếp: 41/41 xanh | B |
+| `lab8_C1_pull_main.png` | Git Repository của VS sau khi pull `main` | C |
+| `lab8_C2_tao_nhanh.png` | Tạo nhánh `refactor/tach-du-lieu-test` trong VS | C |
+| `lab8_C3_commit.png` | Commit theo Conventional Commits trong Git Changes | C |
+| `lab8_C4_tao_pr_trong_vs.png` | Tạo Pull Request trong VS, bên phải là phần so sánh thay đổi | C |
+| `lab8_C5_pr_so_sanh_thay_doi.png` | **Trang Pull Request** #24: so sánh thay đổi, chỗ bỏ `Thread.Sleep` | C |
+| `lab8_C6_pr_nut_merge.png` | **Trang Pull Request** #24: nút merge | C |
+| `lab8_C7_xung_dot.png` | Ghép `main` vào nhánh, Git báo xung đột ở README | C |
+| `lab8_C8_dau_moc_xung_dot.png` | Dấu mốc xung đột trong README, mở bằng VS | C |
+| `lab8_C9_da_xu_ly_xung_dot.png` | Giữ cả hai phần, đã xóa sạch dấu mốc | C |
+| `lab8_C10_chay_lai_sau_xung_dot.png` | Chạy lại toàn bộ test trước khi push: 41/41 xanh | C |
+| `lab8_D1_tests_yml.png` | `.github/workflows/tests.yml` | D |
+| `lab8_D2_co_y_lam_sai.png` | Cố ý đổi tổng tiền mong đợi thành 99.99 | D |
+| `lab8_D3_workflow_do.png` | **Workflow ĐỎ** sau khi push commit sai | D |
+| `lab8_D4_log_tong_ket.png` | Log lần đỏ: 36 ca, 35 đậu, 1 rớt | D |
+| `lab8_D5_log_loi.png` | Log lỗi: Expected 99.99m, But was 32.39m | D |
+| `lab8_D6_workflow_xanh.png` | **Workflow XANH** lại sau khi sửa | D |
+| `lab8_D7_pr_ci_xanh_va_merge.png` | PR #25: commit sai ✗, commit sửa ✓, CI xanh rồi mới merge | C, D |
+| `lab8_E1_copilot_prompt.png` | Prompt nhờ Copilot viết README | E |
+| `lab8_E2_copilot_tra_loi.png` | Copilot ghi `BasePage` nằm trong `Core/` | E |
+| `lab8_E3_copilot_lenh_loc.png` | Copilot đưa lệnh lọc `TestName~LoginTest` | E |
+| `lab8_E4_lenh_loc_cua_AI_chay_0_ca.png` | Chạy lệnh của Copilot: total 0 nhưng vẫn báo succeeded | E |
+| `lab8_E5_lenh_loc_dung.png` | Lọc bằng `FullyQualifiedName~LoginTests`: chạy đủ 12 ca | E |
+| `lab8_E6_theo_AI_thieu_cd.png` | Làm theo Copilot trên thư mục trống: lỗi MSB1003 | E |
+| `lab8_E7_clone_thu_muc_trong.png` | Làm theo README trên thư mục trống: clone | E |
+| `lab8_E8_chay_tren_thu_muc_trong.png` | Làm theo README trên thư mục trống: 20/20 xanh | E |
+| `lab8_E9_ra_soat_token.png` | Find in Files theo mẫu token, khóa API: 0 kết quả trong 128 file | E |
+| `lab8_E10_github_profile.png` | **Profile** sau khi ghim repo và sửa phần giới thiệu | E |
