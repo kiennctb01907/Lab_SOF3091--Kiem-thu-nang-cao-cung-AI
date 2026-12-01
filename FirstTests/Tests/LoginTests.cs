@@ -77,7 +77,7 @@ public class LoginTests : BaseTest
     [Test, Category("Smoke")]
     public void Login_StandardUser_ShouldGoToInventoryPage()
     {
-        InventoryPage trangSanPham = new LoginPage(driver).DangNhap("standard_user", "secret_sauce");
+        InventoryPage trangSanPham = new LoginPage(driver).DangNhap(DuLieu.TaiKhoanChuan);
 
         Assert.That(trangSanPham.DaHienThi(), Is.True, "Danh sách sản phẩm phải hiện ra");
         Console.WriteLine($"URL sau khi đăng nhập: {trangSanPham.LayUrl()}");
@@ -90,7 +90,7 @@ public class LoginTests : BaseTest
     public void Login_LockedOutUser_ShouldShowErrorMessage()
     {
         var trangDangNhap = new LoginPage(driver);
-        trangDangNhap.DangNhap("locked_out_user", "secret_sauce");
+        trangDangNhap.DangNhap(DuLieu.TaiKhoanBiKhoa);
 
         string thongBao = trangDangNhap.LayThongBaoLoi();
         Console.WriteLine($"Thông báo lỗi: {thongBao}");
@@ -98,7 +98,7 @@ public class LoginTests : BaseTest
         Assert.Multiple(() =>
         {
             Assert.That(trangDangNhap.ThongBaoLoiDaHienThi(), Is.True, "Thông báo lỗi phải hiện ra");
-            Assert.That(thongBao, Is.EqualTo("Epic sadface: Sorry, this user has been locked out."),
+            Assert.That(thongBao, Is.EqualTo(DuLieu.ThongBao.TaiKhoanBiKhoa),
                 "Nội dung thông báo lỗi không đúng");
             Assert.That(trangDangNhap.LayUrl(), Is.EqualTo(trangDangNhap.Url), "Tài khoản bị khóa thì phải ở lại trang đăng nhập");
         });
@@ -109,7 +109,8 @@ public class LoginTests : BaseTest
     [Test, Category("Smoke")]
     public void Inventory_ShouldListSixProductsWithValidNameAndPrice()
     {
-        InventoryPage trangSanPham = new LoginPage(driver).DangNhap("standard_user", "secret_sauce");
+        SanPham baLo = DuLieu.SanPham.BaLo;
+        InventoryPage trangSanPham = new LoginPage(driver).DangNhap(DuLieu.TaiKhoanChuan);
 
         List<string> names = trangSanPham.LayDanhSachTenSanPham();
         List<string> prices = trangSanPham.LayDanhSachGiaHienThi();
@@ -122,15 +123,14 @@ public class LoginTests : BaseTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(names, Has.Count.EqualTo(6), "Trang inventory phải có đúng 6 sản phẩm");
+            Assert.That(names, Has.Count.EqualTo(DuLieu.SoSanPhamDangBan), "Số sản phẩm trên trang inventory không đúng");
             Assert.That(prices, Has.Count.EqualTo(names.Count), "Mỗi sản phẩm phải có đúng một giá");
             Assert.That(names, Has.None.Empty, "Không được có tên sản phẩm rỗng");
             Assert.That(names, Is.Unique, "Tên sản phẩm không được trùng nhau");
-            Assert.That(names, Does.Contain("Sauce Labs Backpack"), "Danh sách phải có sản phẩm Sauce Labs Backpack");
+            Assert.That(names, Does.Contain(baLo.Ten));
             Assert.That(prices, Has.All.StartWith("$"), "Mọi giá đều phải bắt đầu bằng ký tự $");
             Assert.That(giaSo, Has.All.GreaterThan(0m), "Giá sản phẩm phải là số dương");
-            Assert.That(prices[names.IndexOf("Sauce Labs Backpack")], Is.EqualTo("$29.99"),
-                "Giá của Sauce Labs Backpack phải là $29.99");
+            Assert.That(giaSo[names.IndexOf(baLo.Ten)], Is.EqualTo(baLo.Gia), $"Giá của {baLo.Ten} không đúng");
         });
     }
 }

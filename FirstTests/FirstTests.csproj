@@ -21,8 +21,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Chép 2 file JSON ra bin/Debug, thiếu dòng này chạy test sẽ gặp FileNotFoundException -->
+    <!-- Chép 3 file JSON ra bin/Debug, thiếu dòng này chạy test sẽ gặp FileNotFoundException -->
     <None Update="Config\appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Data\testdata.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Data\users.json">

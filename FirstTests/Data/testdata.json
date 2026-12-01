@@ -1,0 +1,54 @@
+{
+  "TaiKhoanChuan": { "Username": "standard_user", "Password": "secret_sauce" },
+  "TaiKhoanBiKhoa": { "Username": "locked_out_user", "Password": "secret_sauce" },
+
+  "SanPham": {
+    "BaLo": { "Ten": "Sauce Labs Backpack", "Gia": 29.99 },
+    "DenXe": { "Ten": "Sauce Labs Bike Light", "Gia": 9.99 },
+    "AoTreEm": { "Ten": "Sauce Labs Onesie", "Gia": 7.99 }
+  },
+  "SoSanPhamDangBan": 6,
+  "ThueSuat": 0.08,
+  "SapXepGiaTangDan": { "GiaTri": "lohi", "ChuHienThi": "Price (low to high)" },
+
+  "NguoiNhan": { "FirstName": "Nguyen", "LastName": "An", "MaBuuChinh": "70000" },
+  "MaBuuChinh": {
+    "MotKyTu": "1",
+    "Dai100KyTu": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+    "CoChuVaKhoangTrang": "SW1A 1AA",
+    "KhoangTrangDauCuoi": "  70000  "
+  },
+
+  "DonMotBaLo": { "TienHang": 29.99, "Thue": 2.40, "Tong": 32.39 },
+  "TinhTongTien": [
+    { "TenCa": "TongTien_MotSanPhamReNhat_DungBangGiaCong", "SanPham": [ "Sauce Labs Onesie" ] },
+    { "TenCa": "TongTien_BaSanPham_DungBangGiaCong", "SanPham": [ "Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Onesie" ] },
+    { "TenCa": "TongTien_SauSanPham_DungBangGiaCong", "SanPham": [], "MuaTatCa": true }
+  ],
+
+  "ThongBao": {
+    "TaiKhoanBiKhoa": "Epic sadface: Sorry, this user has been locked out.",
+    "ThieuFirstName": "Error: First Name is required",
+    "ThieuLastName": "Error: Last Name is required",
+    "ThieuPostalCode": "Error: Postal Code is required",
+    "DatHangThanhCong": "Thank you for your order!"
+  },
+
+  "TheInternet": {
+    "LoiChao": "Hello World!",
+    "NoiDungAlert": "I am a JS Alert",
+    "KetQuaAlert": "You successfully clicked an alert",
+    "NoiDungConfirm": "I am a JS Confirm",
+    "KetQuaConfirmHuy": "You clicked: Cancel",
+    "NoiDungPrompt": "I am a JS prompt",
+    "ChuNhapPrompt": "Xin chao Selenium",
+    "ChuGoTrongIframe": "Nhom em dang test iframe bang Selenium",
+    "TieuDeTrangIframe": "Editor"
+  },
+
+  "TrangGioiThieu": {
+    "TieuDeSelenium": "Selenium",
+    "TieuDeExample": "Example Domain",
+    "DoanDauExample": "documentation examples"
+  }
+}

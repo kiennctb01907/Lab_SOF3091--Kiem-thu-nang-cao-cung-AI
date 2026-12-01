@@ -1,3 +1,4 @@
+using FirstTests.Data;
 using OpenQA.Selenium;
 
 namespace FirstTests.Pages;
@@ -23,6 +24,9 @@ public class LoginPage : BasePage
         Tim(nutDangNhap).Click();
         return new InventoryPage(driver);
     }
+
+    /// <summary>Đăng nhập bằng một tài khoản lấy từ Data/testdata.json.</summary>
+    public InventoryPage DangNhap(TaiKhoan taiKhoan) => DangNhap(taiKhoan.Username, taiKhoan.Password);
 
     /// <summary>Người dùng đọc thông báo lỗi hiện ra sau khi đăng nhập thất bại.</summary>
     public string LayThongBaoLoi() => Tim(thongBaoLoi).Text;

@@ -1,4 +1,5 @@
 using FirstTests.Core;
+using FirstTests.Pages;
 
 namespace FirstTests.Tests;
 
@@ -12,12 +13,12 @@ public class FirstSeleniumTest : BaseTest
     [Test, Category("Smoke")]
     public void OpenSeleniumHomePage_TitleShouldContainSelenium()
     {
-        driver.Navigate().GoToUrl(cfg.SeleniumHomeUrl);
+        SeleniumHomePage trang = new SeleniumHomePage(driver).Mo();
 
-        string title = driver.Title;
+        string title = trang.LayTieuDe();
         Console.WriteLine($"Tiêu đề trang: {title}");
 
-        Assert.That(title, Does.Contain("Selenium"), "Tiêu đề trang phải chứa chữ 'Selenium'");
-        Assert.That(driver.Url, Does.StartWith(cfg.SeleniumHomeUrl.TrimEnd('/')));
+        Assert.That(title, Does.Contain(DuLieu.TrangGioiThieu.TieuDeSelenium));
+        Assert.That(trang.LayUrl(), Does.StartWith(trang.Url.TrimEnd('/')));
     }
 }

@@ -1,4 +1,5 @@
 using FirstTests.Core;
+using FirstTests.Data;
 using FirstTests.Pages;
 
 namespace FirstTests.Tests;
@@ -13,11 +14,11 @@ namespace FirstTests.Tests;
 [Category("GioHang")]
 public class GioHangTests : BaseTest
 {
-    private const string BaLo = "Sauce Labs Backpack";
-    private const string DenXe = "Sauce Labs Bike Light";
-    private const string AoTreEm = "Sauce Labs Onesie";
+    private static string BaLo => DuLieu.SanPham.BaLo.Ten;
+    private static string DenXe => DuLieu.SanPham.DenXe.Ten;
+    private static NguoiNhan NguoiNhan => DuLieu.NguoiNhan;
 
-    private InventoryPage DangNhap() => new LoginPage(driver).DangNhap("standard_user", "secret_sauce");
+    private InventoryPage DangNhap() => new LoginPage(driver).DangNhap(DuLieu.TaiKhoanChuan);
 
     // TC01
     [Test, Category("Smoke")]
@@ -42,8 +43,8 @@ public class GioHangTests : BaseTest
         Assert.Multiple(() =>
         {
             Assert.That(gio.LayDanhSachTenSanPham(), Is.EqualTo(new[] { BaLo, DenXe }));
-            Assert.That(gio.LayGia(BaLo), Is.EqualTo(29.99m));
-            Assert.That(gio.LayGia(DenXe), Is.EqualTo(9.99m));
+            Assert.That(gio.LayGia(BaLo), Is.EqualTo(DuLieu.SanPham.BaLo.Gia));
+            Assert.That(gio.LayGia(DenXe), Is.EqualTo(DuLieu.SanPham.DenXe.Gia));
             Assert.That(gio.LaySoLuong(BaLo), Is.EqualTo(1));
             Assert.That(gio.LaySoLuong(DenXe), Is.EqualTo(1));
         });
@@ -70,39 +71,40 @@ public class GioHangTests : BaseTest
         DangNhap().ThemVaoGio(BaLo);
         CheckoutOverviewPage tongKet = new CartPage(driver).MoGioHang()
             .BamThanhToan()
-            .DienVaTiepTuc("Nguyen", "An", "70000");
+            .DienVaTiepTuc(NguoiNhan.FirstName, NguoiNhan.LastName, NguoiNhan.MaBuuChinh);
 
         Assert.Multiple(() =>
         {
-            Assert.That(tongKet.LayTienHang(), Is.EqualTo(29.99m));
-            Assert.That(tongKet.LayTienThue(), Is.EqualTo(2.40m));
-            Assert.That(tongKet.LayTongTien(), Is.EqualTo(32.39m));
+            Assert.That(tongKet.LayTienHang(), Is.EqualTo(DuLieu.DonMotBaLo.TienHang));
+            Assert.That(tongKet.LayTienThue(), Is.EqualTo(DuLieu.DonMotBaLo.Thue));
+            Assert.That(tongKet.LayTongTien(), Is.EqualTo(DuLieu.DonMotBaLo.Tong));
         });
 
         tongKet.BamFinish();
 
         Assert.Multiple(() =>
         {
-            Assert.That(tongKet.LayTieuDeHoanTat(), Is.EqualTo("Thank you for your order!"));
+            Assert.That(tongKet.LayTieuDeHoanTat(), Is.EqualTo(DuLieu.ThongBao.DatHangThanhCong));
             Assert.That(new CartPage(driver).LaySoTrenHuyHieu(), Is.EqualTo(0), "Đặt xong thì giỏ phải trống");
         });
     }
 
     // TC05 + TC07 + TC10 (đã sửa): không chép số tiền AI tự tính, mà cộng giá đọc được trong giỏ rồi so với trang Overview
-    [TestCase(AoTreEm, TestName = "TongTien_MotSanPhamReNhat_DungBangGiaCong")]
-    [TestCase(BaLo + "|" + DenXe + "|" + AoTreEm, TestName = "TongTien_BaSanPham_DungBangGiaCong")]
-    [TestCase("TatCa", TestName = "TongTien_SauSanPham_DungBangGiaCong")]
-    public void TongTien_BangTongGiaTrongGio_CongThue(string danhSach)
+    public static IEnumerable<TestCaseData> DuLieuTinhTien() =>
+        TestData.Get().TinhTongTien.Select(ca => new TestCaseData(ca).SetName(ca.TenCa));
+
+    [TestCaseSource(nameof(DuLieuTinhTien))]
+    public void TongTien_BangTongGiaTrongGio_CongThue(CaTinhTien ca)
     {
         InventoryPage trangSanPham = DangNhap();
-        if (danhSach == "TatCa") trangSanPham.ThemTatCaVaoGio();
-        else foreach (string ten in danhSach.Split('|')) trangSanPham.ThemVaoGio(ten);
+        if (ca.MuaTatCa) trangSanPham.ThemTatCaVaoGio();
+        else foreach (string ten in ca.SanPham) trangSanPham.ThemVaoGio(ten);
 
         CartPage gio = new CartPage(driver).MoGioHang();
         decimal tongGiaTrongGio = gio.LayDanhSachTenSanPham().Sum(gio.LayGia);
         int soSanPham = gio.LayDanhSachTenSanPham().Count;
 
-        CheckoutOverviewPage tongKet = gio.BamThanhToan().DienVaTiepTuc("Nguyen", "An", "70000");
+        CheckoutOverviewPage tongKet = gio.BamThanhToan().DienVaTiepTuc(NguoiNhan.FirstName, NguoiNhan.LastName, NguoiNhan.MaBuuChinh);
         decimal tienHang = tongKet.LayTienHang();
         decimal thue = tongKet.LayTienThue();
 
@@ -110,7 +112,7 @@ public class GioHangTests : BaseTest
         {
             Assert.That(tongKet.DemSoSanPham(), Is.EqualTo(soSanPham));
             Assert.That(tienHang, Is.EqualTo(tongGiaTrongGio), "Item total phải bằng tổng giá trong giỏ");
-            Assert.That(thue, Is.EqualTo(Math.Round(tienHang * 0.08m, 2)), "Thuế của saucedemo là 8% tiền hàng");
+            Assert.That(thue, Is.EqualTo(Math.Round(tienHang * DuLieu.ThueSuat, 2)), "Thuế phải bằng tiền hàng nhân thuế suất");
             Assert.That(tongKet.LayTongTien(), Is.EqualTo(tienHang + thue), "Total = Item total + Tax");
         });
     }
@@ -168,13 +170,13 @@ public class GioHangTests : BaseTest
         DangNhap().ThemVaoGio(BaLo);
         CheckoutPage thongTin = new CartPage(driver).MoGioHang()
             .BamThanhToan()
-            .DienThongTin("Nguyen", "", "70000")
+            .DienThongTin(NguoiNhan.FirstName, "", NguoiNhan.MaBuuChinh)
             .BamTiepTuc();
 
         Assert.Multiple(() =>
         {
             Assert.That(thongTin.DaSangBuocHai(), Is.False);
-            Assert.That(thongTin.LayThongBaoLoi(), Is.EqualTo("Error: Last Name is required"));
+            Assert.That(thongTin.LayThongBaoLoi(), Is.EqualTo(DuLieu.ThongBao.ThieuLastName));
         });
     }
 
@@ -185,7 +187,7 @@ public class GioHangTests : BaseTest
         DangNhap().ThemVaoGio(BaLo);
         InventoryPage trangSanPham = new CartPage(driver).MoGioHang()
             .BamThanhToan()
-            .DienVaTiepTuc("Nguyen", "An", "70000")
+            .DienVaTiepTuc(NguoiNhan.FirstName, NguoiNhan.LastName, NguoiNhan.MaBuuChinh)
             .BamCancel();
 
         Assert.Multiple(() =>

@@ -15,11 +15,11 @@ public class AlertIframeTests : BaseTest
     {
         JsAlertsPage trang = new JsAlertsPage(driver).Mo().BamJsAlert();
 
-        Assert.That(trang.LayNoiDungHopThoai(), Is.EqualTo("I am a JS Alert")); // Assert nội dung TRƯỚC khi bấm OK
+        Assert.That(trang.LayNoiDungHopThoai(), Is.EqualTo(DuLieu.TheInternet.NoiDungAlert)); // Assert nội dung TRƯỚC khi bấm OK
         trang.ChapNhanHopThoai();
 
         Console.WriteLine($"#result: {trang.LayKetQua()}");
-        Assert.That(trang.LayKetQua(), Is.EqualTo("You successfully clicked an alert"));
+        Assert.That(trang.LayKetQua(), Is.EqualTo(DuLieu.TheInternet.KetQuaAlert));
     }
 
     [Test]
@@ -27,20 +27,20 @@ public class AlertIframeTests : BaseTest
     {
         JsAlertsPage trang = new JsAlertsPage(driver).Mo().BamJsConfirm();
 
-        Assert.That(trang.LayNoiDungHopThoai(), Is.EqualTo("I am a JS Confirm"));
+        Assert.That(trang.LayNoiDungHopThoai(), Is.EqualTo(DuLieu.TheInternet.NoiDungConfirm));
         trang.HuyHopThoai();
 
         Console.WriteLine($"#result: {trang.LayKetQua()}");
-        Assert.That(trang.LayKetQua(), Is.EqualTo("You clicked: Cancel"));
+        Assert.That(trang.LayKetQua(), Is.EqualTo(DuLieu.TheInternet.KetQuaConfirmHuy));
     }
 
     [Test]
     public void JsPrompt_SendKeysAndAccept_ShouldShowEnteredText()
     {
-        const string input = "Xin chao Selenium";
+        string input = DuLieu.TheInternet.ChuNhapPrompt;
         JsAlertsPage trang = new JsAlertsPage(driver).Mo().BamJsPrompt();
 
-        Assert.That(trang.LayNoiDungHopThoai(), Is.EqualTo("I am a JS prompt"));
+        Assert.That(trang.LayNoiDungHopThoai(), Is.EqualTo(DuLieu.TheInternet.NoiDungPrompt));
         trang.NhapVaoHopThoai(input).ChapNhanHopThoai();
 
         Console.WriteLine($"#result: {trang.LayKetQua()}");
@@ -50,7 +50,7 @@ public class AlertIframeTests : BaseTest
     [Test, Category("Slow")]
     public void Iframe_TypeIntoEditor_ThenBackToDefaultContent()
     {
-        const string text = "Nhom em dang test iframe bang Selenium";
+        string text = DuLieu.TheInternet.ChuGoTrongIframe;
         IframePage trang = new IframePage(driver).Mo().GoChuVaoTrinhSoan(text);
 
         string typed = trang.LayNoiDungTrinhSoan();
@@ -59,7 +59,7 @@ public class AlertIframeTests : BaseTest
         Assert.Multiple(() =>
         {
             Assert.That(typed, Is.EqualTo(text), "Chữ gõ vào trình soạn thảo phải hiện đúng");
-            Assert.That(trang.LayTieuDeTrang(), Does.Contain("Editor"), "Sau khi thoát iframe phải đọc được tiêu đề của trang chính");
+            Assert.That(trang.LayTieuDeTrang(), Does.Contain(DuLieu.TheInternet.TieuDeTrangIframe), "Sau khi thoát iframe phải đọc được tiêu đề của trang chính");
         });
     }
 }

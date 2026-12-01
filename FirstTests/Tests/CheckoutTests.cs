@@ -1,4 +1,5 @@
 using FirstTests.Core;
+using FirstTests.Data;
 using FirstTests.Pages;
 
 namespace FirstTests.Tests;
@@ -12,13 +13,12 @@ namespace FirstTests.Tests;
 [Category("Checkout")]
 public class CheckoutTests : BaseTest
 {
-    private const string Ho = "Nguyen";
-    private const string Ten = "An";
+    private static NguoiNhan NguoiNhan => DuLieu.NguoiNhan;
 
     /// <summary>Đăng nhập rồi mở trang Checkout: Your Information.</summary>
     private CheckoutPage MoTrangCheckout()
     {
-        new LoginPage(driver).DangNhap("standard_user", "secret_sauce");
+        new LoginPage(driver).DangNhap(DuLieu.TaiKhoanChuan);
         return new CheckoutPage(driver).Mo();
     }
 
@@ -26,21 +26,21 @@ public class CheckoutTests : BaseTest
     [Test, Category("Smoke")]
     public void MaBuuChinh_HopLe5ChuSo_SangBuocHai()
     {
-        CheckoutPage trang = MoTrangCheckout().DienThongTin(Ho, Ten, "70000").BamTiepTuc();
+        CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, NguoiNhan.MaBuuChinh).BamTiepTuc();
 
-        Assert.That(trang.DaSangBuocHai(), Is.True, "Mã 70000 phải cho sang bước Checkout: Overview");
+        Assert.That(trang.DaSangBuocHai(), Is.True, "Mã 5 chữ số phải cho sang bước Checkout: Overview");
     }
 
     // TC02
     [Test]
     public void MaBuuChinh_BoTrong_BaoLoiBatBuoc()
     {
-        CheckoutPage trang = MoTrangCheckout().DienThongTin(Ho, Ten, "").BamTiepTuc();
+        CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, "").BamTiepTuc();
 
         Assert.Multiple(() =>
         {
             Assert.That(trang.DaSangBuocHai(), Is.False, "Bỏ trống thì phải ở lại bước 1");
-            Assert.That(trang.LayThongBaoLoi(), Is.EqualTo("Error: Postal Code is required"));
+            Assert.That(trang.LayThongBaoLoi(), Is.EqualTo(DuLieu.ThongBao.ThieuPostalCode));
         });
     }
 
@@ -48,7 +48,7 @@ public class CheckoutTests : BaseTest
     [Test]
     public void MaBuuChinh_MotKyTu_SangBuocHai()
     {
-        CheckoutPage trang = MoTrangCheckout().DienThongTin(Ho, Ten, "1").BamTiepTuc();
+        CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, DuLieu.MaBuuChinh.MotKyTu).BamTiepTuc();
 
         Assert.That(trang.DaSangBuocHai(), Is.True, "Trang chỉ bắt buộc không trống, 1 ký tự vẫn hợp lệ");
     }
@@ -57,8 +57,8 @@ public class CheckoutTests : BaseTest
     [Test]
     public void MaBuuChinh_Chuoi100KyTu_GiuNguyenVaSangBuocHai()
     {
-        string maDai = new string('9', 100);
-        CheckoutPage trang = MoTrangCheckout().DienThongTin(Ho, Ten, maDai);
+        string maDai = DuLieu.MaBuuChinh.Dai100KyTu;
+        CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, maDai);
 
         Assert.That(trang.LayMaBuuChinhDangNhap(), Is.EqualTo(maDai), "Ô Postal Code không được cắt bớt");
 
@@ -71,7 +71,7 @@ public class CheckoutTests : BaseTest
     [Test]
     public void MaBuuChinh_CoChuVaKhoangTrang_SangBuocHai()
     {
-        CheckoutPage trang = MoTrangCheckout().DienThongTin(Ho, Ten, "SW1A 1AA").BamTiepTuc();
+        CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, DuLieu.MaBuuChinh.CoChuVaKhoangTrang).BamTiepTuc();
 
         Assert.That(trang.DaSangBuocHai(), Is.True, "Mã kiểu Anh có chữ và khoảng trắng vẫn được nhận");
     }
@@ -80,7 +80,7 @@ public class CheckoutTests : BaseTest
     [Test]
     public void MaBuuChinh_KhoangTrangDauCuoi_SangBuocHai()
     {
-        CheckoutPage trang = MoTrangCheckout().DienThongTin(Ho, Ten, "  70000  ").BamTiepTuc();
+        CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, DuLieu.MaBuuChinh.KhoangTrangDauCuoi).BamTiepTuc();
 
         Assert.That(trang.DaSangBuocHai(), Is.True);
     }
@@ -94,7 +94,7 @@ public class CheckoutTests : BaseTest
         Assert.Multiple(() =>
         {
             Assert.That(trang.DaSangBuocHai(), Is.False);
-            Assert.That(trang.LayThongBaoLoi(), Is.EqualTo("Error: First Name is required"),
+            Assert.That(trang.LayThongBaoLoi(), Is.EqualTo(DuLieu.ThongBao.ThieuFirstName),
                 "Cả 3 ô trống thì phải báo First Name trước");
         });
     }
@@ -103,13 +103,13 @@ public class CheckoutTests : BaseTest
     [Test]
     public void MaBuuChinh_DongLoiRoiNhapLai_SangBuocHai()
     {
-        CheckoutPage trang = MoTrangCheckout().DienThongTin(Ho, Ten, "").BamTiepTuc();
+        CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, "").BamTiepTuc();
         Assert.That(trang.CoThongBaoLoi(), Is.True, "Phải có thông báo lỗi trước khi đóng");
 
         trang.DongThongBaoLoi();
         Assert.That(trang.CoThongBaoLoi(), Is.False, "Bấm X xong thông báo lỗi phải biến mất");
 
-        trang.NhapLaiMaBuuChinh("70000").BamTiepTuc();
+        trang.NhapLaiMaBuuChinh(NguoiNhan.MaBuuChinh).BamTiepTuc();
 
         Assert.That(trang.DaSangBuocHai(), Is.True, "Nhập lại mã hợp lệ thì phải sang bước 2");
     }
