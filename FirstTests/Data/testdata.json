@@ -19,7 +19,7 @@
     "KhoangTrangDauCuoi": "  70000  "
   },
 
-  "DonMotBaLo": { "TienHang": 29.99, "Thue": 2.40, "Tong": 99.99 },
+  "DonMotBaLo": { "TienHang": 29.99, "Thue": 2.40, "Tong": 32.39 },
   "TinhTongTien": [
     { "TenCa": "TongTien_MotSanPhamReNhat_DungBangGiaCong", "SanPham": [ "Sauce Labs Onesie" ] },
     { "TenCa": "TongTien_BaSanPham_DungBangGiaCong", "SanPham": [ "Sauce Labs Backpack", "Sauce Labs Bike Light", "Sauce Labs Onesie" ] },
