@@ -74,7 +74,7 @@ public class LoginTests : BaseTest
 
     // ---------------- Lab 2 - Phần B (giữ lại) ----------------
 
-    [Test, Category("Smoke")]
+    [Test, Category("Smoke"), Category("TongKet")]
     public void Login_StandardUser_ShouldGoToInventoryPage()
     {
         InventoryPage trangSanPham = new LoginPage(driver).DangNhap(DuLieu.TaiKhoanChuan);
@@ -86,7 +86,7 @@ public class LoginTests : BaseTest
             "Đăng nhập đúng phải chuyển sang trang inventory.html");
     }
 
-    [Test]
+    [Test, Category("TongKet")]
     public void Login_LockedOutUser_ShouldShowErrorMessage()
     {
         var trangDangNhap = new LoginPage(driver);
@@ -106,7 +106,7 @@ public class LoginTests : BaseTest
 
     // ---------------- Lab 2 - Phần C (giữ lại) ----------------
 
-    [Test, Category("Smoke")]
+    [Test, Category("Smoke"), Category("TongKet")]
     public void Inventory_ShouldListSixProductsWithValidNameAndPrice()
     {
         SanPham baLo = DuLieu.SanPham.BaLo;

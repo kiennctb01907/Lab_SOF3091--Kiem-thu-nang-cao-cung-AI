@@ -11,7 +11,7 @@ namespace FirstTests.Tests;
 /// Không viết [SetUp]: trình duyệt do BaseTest mở, đăng nhập bằng hàm DangNhap().
 /// </summary>
 [TestFixture]
-[Category("GioHang")]
+[Category("GioHang"), Category("TongKet")]
 public class GioHangTests : BaseTest
 {
     private static string BaLo => DuLieu.SanPham.BaLo.Ten;
