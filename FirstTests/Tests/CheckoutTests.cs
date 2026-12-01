@@ -32,7 +32,7 @@ public class CheckoutTests : BaseTest
     }
 
     // TC02
-    [Test]
+    [Test, Category("TongKet")]
     public void MaBuuChinh_BoTrong_BaoLoiBatBuoc()
     {
         CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, "").BamTiepTuc();
@@ -45,7 +45,7 @@ public class CheckoutTests : BaseTest
     }
 
     // TC03 - biên dưới
-    [Test]
+    [Test, Category("TongKet")]
     public void MaBuuChinh_MotKyTu_SangBuocHai()
     {
         CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, DuLieu.MaBuuChinh.MotKyTu).BamTiepTuc();
@@ -86,7 +86,7 @@ public class CheckoutTests : BaseTest
     }
 
     // TC09
-    [Test]
+    [Test, Category("TongKet")]
     public void BaOTrong_BaoLoiFirstNameTruoc()
     {
         CheckoutPage trang = MoTrangCheckout().DienThongTin("", "", "").BamTiepTuc();
@@ -100,7 +100,7 @@ public class CheckoutTests : BaseTest
     }
 
     // TC10 - đã sửa: bản của AI gọi DienThongTin lần 2 nên gõ nối thành "NguyenNguyen", "AnAn"
-    [Test]
+    [Test, Category("TongKet")]
     public void MaBuuChinh_DongLoiRoiNhapLai_SangBuocHai()
     {
         CheckoutPage trang = MoTrangCheckout().DienThongTin(NguoiNhan.FirstName, NguoiNhan.LastName, "").BamTiepTuc();
