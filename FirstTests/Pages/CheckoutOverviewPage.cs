@@ -19,6 +19,17 @@ public class CheckoutOverviewPage : BasePage
 
     public CheckoutOverviewPage(IWebDriver driver) : base(driver) { }
 
+    /// <summary>
+    /// Chờ trang Overview hiện ra. Không chờ bằng nút Cancel được vì trang Your Information cũng có #cancel:
+    /// tìm trúng nút của trang cũ đúng lúc chuyển trang thì bấm vào sẽ gặp StaleElementReferenceException.
+    /// Nhãn Total chỉ có ở trang Overview.
+    /// </summary>
+    public CheckoutOverviewPage ChoHienRa()
+    {
+        Tim(tongTien);
+        return this;
+    }
+
     /// <summary>Người dùng đếm số dòng sản phẩm trên trang Overview.</summary>
     public int DemSoSanPham()
     {

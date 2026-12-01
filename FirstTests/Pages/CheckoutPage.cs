@@ -51,11 +51,11 @@ public class CheckoutPage : BasePage
         return this;
     }
 
-    /// <summary>Lab 7: điền đủ thông tin hợp lệ rồi bấm Continue, sang trang Overview.</summary>
+    /// <summary>Lab 7: điền đủ thông tin hợp lệ rồi bấm Continue, chờ trang Overview hiện ra.</summary>
     public CheckoutOverviewPage DienVaTiepTuc(string ho, string ten, string maBuuChinh)
     {
         DienThongTin(ho, ten, maBuuChinh).BamTiepTuc();
-        return new CheckoutOverviewPage(driver);
+        return new CheckoutOverviewPage(driver).ChoHienRa();
     }
 
     /// <summary>Người dùng có sang được bước 2 (Checkout: Overview) hay không. Trả false thay vì ném lỗi.</summary>
