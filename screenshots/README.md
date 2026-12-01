@@ -139,3 +139,4 @@
 | `lab8_E8_chay_tren_thu_muc_trong.png` | Làm theo README trên thư mục trống: 20/20 xanh | E |
 | `lab8_E9_ra_soat_token.png` | Find in Files theo mẫu token, khóa API: 0 kết quả trong 128 file | E |
 | `lab8_E10_github_profile.png` | **Profile** sau khi ghim repo và sửa phần giới thiệu | E |
+| `lab8_E11_readme_badge.png` | README mới trên GitHub, có huy hiệu CI màu xanh | D, E |
